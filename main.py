@@ -2,6 +2,7 @@ from src.hotell import Hotell
 from src.rom import EnkeltRom, DobbeltRom, Suite
 from src.gjest import Gjest
 from src.booking import Booking
+import json
 
 h = Hotell("Grand Hotel", "Storgata 1", [], [])
 
@@ -13,13 +14,19 @@ for nummer in range(101, 121):
     else:
         h.legg_til_rom(Suite(nummer, 2500))
 
-input_booking_id = input("Skriv inn booking-ID for avbestilling: ")
-if h.avbestill_booking(input_booking_id):
-    print(f"Booking med ID {input_booking_id} er avbestilt.")
 
-input_innsjekk_dato = input("Skriv inn innsjekkingsdato (YYYY-MM-DD): ")
-input_utsjekk_dato = input("Skriv inn utsjekkingsdato (YYYY-MM-DD): ")
+main_input = input("Skriv 'b' for å opprette en booking eller 'a' for å avbestille: ").lower()
 
-Booking1 = Booking(Gjest("Ola Nordmann", h.finn_rom(101)), 101, input_innsjekk_dato, input_utsjekk_dato, "B001")
+if main_input == 'b':
+    booking1 = Booking(("Ola Nordmann"), 101, (2024, 6, 1), (2024, 6, 5), Booking.lag_booking_id(1))
+    h.legg_til_booking(booking1)
+    h.lagre_booking()
+elif main_input == 'a':
+    print("Avbestilling er ikke implementert ennå.")
+else:
+    print("Ugyldig valg.")
+
+
+
 
 
