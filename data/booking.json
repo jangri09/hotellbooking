@@ -1,0 +1,20 @@
+[
+    {
+        "gjest": "Ola Nordmann",
+        "rom": 101,
+        "innsjekk_dato": "(2024, 6, 1)",
+        "utsjekk_dato": "(2024, 6, 5)",
+        "booking_id": "1796047371",
+        "avbestilt": false,
+        "avbestillingsdato": null
+    },
+    {
+        "gjest": "Ola Nordmann",
+        "rom": 101,
+        "innsjekk_dato": "(2024, 6, 1)",
+        "utsjekk_dato": "(2024, 6, 5)",
+        "booking_id": "1796047484",
+        "avbestilt": false,
+        "avbestillingsdato": null
+    }
+]
