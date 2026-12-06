@@ -1,6 +1,6 @@
 from src.booking import Booking
-import json
-import os
+from src.rom import EnkeltRom, DobbeltRom, Suite
+
 class Hotell:
     def __init__(self, navn, adresse, rom_liste=None, booking_liste=None):
         self.navn = navn
@@ -8,64 +8,27 @@ class Hotell:
         self.rom_liste = rom_liste
         self.booking_liste = booking_liste
 
+    #ai
+    def fyll_standardrom(self):
+        for nummer in range(101, 121):
+            if nummer <= 110:
+                self.legg_til_rom(EnkeltRom(nummer, 800))
+            elif nummer <= 118:
+                self.legg_til_rom(DobbeltRom(nummer, 800))
+            else:
+                self.legg_til_rom(Suite(nummer, 800))
+    #ai
     def legg_til_rom(self, rom):
+        if self.finn_rom(rom.nummer) is not None:
+            raise ValueError(f"Rom {rom.nummer} finnes allerede")
         self.rom_liste.append(rom)
-        filnavn = "data/rom.json"
-        os.makedirs("data", exist_ok=True)
 
-        # 1. Les det som allerede ligger i filen
-        eksisterende = []
-        if os.path.exists(filnavn):
-            try:
-                with open(filnavn, "r", encoding="utf-8") as fil:
-                    eksisterende = json.load(fil)
-            except json.JSONDecodeError:
-                eksisterende = []  # tom eller ødelagt fil
-
-            eksisterende.append({
-                "nummer": rom.nummer,
-                "pris": rom.pris_per_natt
-            })
-
-        # 4. Skriv alt tilbake
-        with open(filnavn, "w", encoding="utf-8") as fil:
-            json.dump(eksisterende, fil, indent=4, ensure_ascii=False)
-
-        #Ai
+    #ai
     def legg_til_booking(self, booking):
+        if self.finn_booking(booking.booking_id) is not None:
+            raise ValueError(f"Booking {booking.booking_id} finnes allerede")
         self.booking_liste.append(booking)
-        filnavn = "data/booking.json"
-        os.makedirs("data", exist_ok=True)
-
-        # 1. Les det som allerede ligger i filen
-        eksisterende = []
-        if os.path.exists(filnavn):
-            try:
-                with open(filnavn, "r", encoding="utf-8") as fil:
-                    eksisterende = json.load(fil)
-            except json.JSONDecodeError:
-                eksisterende = []  # tom eller ødelagt fil
-
-        # 2. Finn id-ene som allerede er lagret
-        lagrede_ider = {b["booking_id"] for b in eksisterende}
-
-        # 3. Legg til bare de som ikke finnes fra før
-
-        if booking.booking_id not in lagrede_ider:
-                eksisterende.append({
-                    "gjest": booking.gjest,
-                    "rom": booking.rom,
-                    "innsjekk_dato": str(booking.innsjekk_dato),
-                    "utsjekk_dato": str(booking.utsjekk_dato),
-                    "booking_id": booking.booking_id,
-                    "avbestilt": booking.avbestilt,
-                    "avbestillingsdato": str(booking.avbestillingsdato) if booking.avbestillingsdato else None
-                })
-
-        # 4. Skriv alt tilbake
-        with open(filnavn, "w", encoding="utf-8") as fil:
-            json.dump(eksisterende, fil, indent=4, ensure_ascii=False)
-            #ai slutt
+ 
 
 
     def finn_rom(self, rom_nummer):
@@ -86,63 +49,4 @@ class Hotell:
             booking.avbestill()
             return True
         return False
-
-    #ai
-    def lagre_booking(self):
-        filnavn = "data/booking.json"
-        os.makedirs("data", exist_ok=True)
-
-        # 1. Les det som allerede ligger i filen
-        eksisterende = []
-        if os.path.exists(filnavn):
-            try:
-                with open(filnavn, "r", encoding="utf-8") as fil:
-                    eksisterende = json.load(fil)
-            except json.JSONDecodeError:
-                eksisterende = []  # tom eller ødelagt fil
-
-        # 2. Finn id-ene som allerede er lagret
-        lagrede_ider = {b["booking_id"] for b in eksisterende}
-
-        # 3. Legg til bare de som ikke finnes fra før
-        for booking in self.booking_liste:
-            if booking.booking_id not in lagrede_ider:
-                eksisterende.append({
-                    "gjest": booking.gjest,
-                    "rom": booking.rom,
-                    "innsjekk_dato": str(booking.innsjekk_dato),
-                    "utsjekk_dato": str(booking.utsjekk_dato),
-                    "booking_id": booking.booking_id,
-                    "avbestilt": booking.avbestilt,
-                    "avbestillingsdato": str(booking.avbestillingsdato) if booking.avbestillingsdato else None
-                })
-
-        # 4. Skriv alt tilbake
-        with open(filnavn, "w", encoding="utf-8") as fil:
-            json.dump(eksisterende, fil, indent=4, ensure_ascii=False)
-
-    def hent_booking(self):
-        filnavn = "data/booking.json"
-        if not os.path.exists(filnavn):
-            return []
-
-        with open(filnavn, "r", encoding="utf-8") as fil:
-            data = json.load(fil)
-
-        bookings = []
-        for b in data:
-            gjest = b["gjest"]
-            rom_nummer = b["rom"]
-            innsjekk_dato = tuple(map(int, b["innsjekk_dato"].strip("()").split(", ")))
-            utsjekk_dato = tuple(map(int, b["utsjekk_dato"].strip("()").split(", ")))
-            booking_id = b["booking_id"]
-            avbestilt = b["avbestilt"]
-            avbestillingsdato = tuple(map(int, b["avbestillingsdato"].strip("()").split(", "))) if b["avbestillingsdato"] else None
-
-            booking = Booking(gjest, rom_nummer, innsjekk_dato, utsjekk_dato, booking_id)
-            booking.avbestilt = avbestilt
-            booking.avbestillingsdato = avbestillingsdato
-            bookings.append(booking)
-
-        return bookings
 

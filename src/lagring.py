@@ -1,0 +1,60 @@
+# ai
+import json
+import os
+from datetime import date
+from src.rom import EnkeltRom, DobbeltRom, Suite
+from src.booking import Booking
+
+ROM_TYPER = {"EnkeltRom": EnkeltRom, "DobbeltRom": DobbeltRom, "Suite": Suite}
+
+
+def _skriv(filnavn, data):
+    os.makedirs(os.path.dirname(filnavn), exist_ok=True)
+    with open(filnavn, "w", encoding="utf-8") as fil:
+        json.dump(data, fil, indent=4, ensure_ascii=False)
+
+
+def _les(filnavn):
+    try:
+        with open(filnavn, "r", encoding="utf-8") as fil:
+            return json.load(fil)
+    except FileNotFoundError:
+        return []
+    except json.JSONDecodeError:
+        print(f"{filnavn} er ødelagt. Starter med tom liste.")
+        return []
+
+
+def lagre_rom(rom_liste, filnavn="data/rom.json"):
+    _skriv(filnavn, [r.til_dict() for r in rom_liste])
+
+
+def last_rom(filnavn="data/rom.json"):
+    resultat = []
+    for d in _les(filnavn):
+        try:
+            resultat.append(ROM_TYPER[d["type"]](d["nummer"], d["pris_per_natt"]))
+        except (KeyError, TypeError):
+            print(f"Hoppet over ugyldig rom i filen: {d}")
+    return resultat
+
+
+def lagre_bookinger(booking_liste, filnavn="data/booking.json"):
+    _skriv(filnavn, [b.til_dict() for b in booking_liste])
+
+
+def last_bookinger(filnavn="data/booking.json"):
+    resultat = []
+    for d in _les(filnavn):
+        try:
+            b = Booking(d["gjest"], d["rom"],
+                        date.fromisoformat(d["innsjekk_dato"]),
+                        date.fromisoformat(d["utsjekk_dato"]),
+                        d["booking_id"])
+            b.avbestilt = d["avbestilt"]
+            if d["avbestillingsdato"]:
+                b.avbestillingsdato = date.fromisoformat(d["avbestillingsdato"])
+            resultat.append(b)
+        except (KeyError, ValueError, TypeError):
+            print(f"Hoppet over ugyldig booking i filen: {d}")
+    return resultat

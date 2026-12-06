@@ -10,15 +10,23 @@ class Booking:
         self.avbestilt = False
         self.avbestillingsdato = None
 
-    def write_to_file(self, filename):
-        with open(filename, 'a') as file:
-            file.write(f"{self.gjest.name},{self.rom},{self.innsjekk_dato},{self.utsjekk_dato},{self.booking_id},{self.avbestilt},{self.avbestillingsdato}\n")
-
     def avbestill(self):
         self.avbestillingsdato = date.today()
         self.avbestilt = True
 
-    def lag_booking_id(self):
+    @staticmethod
+    def lag_booking_id():
         import time
         return str(int(time.time()))
+
+    def til_dict(self):
+        return {
+            "gjest": self.gjest,
+            "rom": self.rom,
+            "innsjekk_dato": self.innsjekk_dato.isoformat(),
+            "utsjekk_dato": self.utsjekk_dato.isoformat(),
+            "booking_id": self.booking_id,
+            "avbestilt": self.avbestilt,
+            "avbestillingsdato": self.avbestillingsdato.isoformat() if self.avbestillingsdato else None,
+        }
 
