@@ -1,82 +1,122 @@
 [
     {
+        "type": "EnkeltRom",
         "nummer": 101,
-        "pris": 800
+        "pris_per_natt": 800,
+        "type_rom": "Enkeltrom"
     },
     {
+        "type": "EnkeltRom",
         "nummer": 102,
-        "pris": 800
+        "pris_per_natt": 800,
+        "type_rom": "Enkeltrom"
     },
     {
+        "type": "EnkeltRom",
         "nummer": 103,
-        "pris": 800
+        "pris_per_natt": 800,
+        "type_rom": "Enkeltrom"
     },
     {
+        "type": "EnkeltRom",
         "nummer": 104,
-        "pris": 800
+        "pris_per_natt": 800,
+        "type_rom": "Enkeltrom"
     },
     {
+        "type": "EnkeltRom",
         "nummer": 105,
-        "pris": 800
+        "pris_per_natt": 800,
+        "type_rom": "Enkeltrom"
     },
     {
+        "type": "EnkeltRom",
         "nummer": 106,
-        "pris": 800
+        "pris_per_natt": 800,
+        "type_rom": "Enkeltrom"
     },
     {
+        "type": "EnkeltRom",
         "nummer": 107,
-        "pris": 800
+        "pris_per_natt": 800,
+        "type_rom": "Enkeltrom"
     },
     {
+        "type": "EnkeltRom",
         "nummer": 108,
-        "pris": 800
+        "pris_per_natt": 800,
+        "type_rom": "Enkeltrom"
     },
     {
+        "type": "EnkeltRom",
         "nummer": 109,
-        "pris": 800
+        "pris_per_natt": 800,
+        "type_rom": "Enkeltrom"
     },
     {
+        "type": "EnkeltRom",
         "nummer": 110,
-        "pris": 800
+        "pris_per_natt": 800,
+        "type_rom": "Enkeltrom"
     },
     {
+        "type": "DobbeltRom",
         "nummer": 111,
-        "pris": 1200
+        "pris_per_natt": 800,
+        "type_rom": "Dobbeltrom"
     },
     {
+        "type": "DobbeltRom",
         "nummer": 112,
-        "pris": 1200
+        "pris_per_natt": 800,
+        "type_rom": "Dobbeltrom"
     },
     {
+        "type": "DobbeltRom",
         "nummer": 113,
-        "pris": 1200
+        "pris_per_natt": 800,
+        "type_rom": "Dobbeltrom"
     },
     {
+        "type": "DobbeltRom",
         "nummer": 114,
-        "pris": 1200
+        "pris_per_natt": 800,
+        "type_rom": "Dobbeltrom"
     },
     {
+        "type": "DobbeltRom",
         "nummer": 115,
-        "pris": 1200
+        "pris_per_natt": 800,
+        "type_rom": "Dobbeltrom"
     },
     {
+        "type": "DobbeltRom",
         "nummer": 116,
-        "pris": 1200
+        "pris_per_natt": 800,
+        "type_rom": "Dobbeltrom"
     },
     {
+        "type": "DobbeltRom",
         "nummer": 117,
-        "pris": 1200
+        "pris_per_natt": 800,
+        "type_rom": "Dobbeltrom"
     },
     {
+        "type": "DobbeltRom",
         "nummer": 118,
-        "pris": 1200
+        "pris_per_natt": 800,
+        "type_rom": "Dobbeltrom"
     },
     {
+        "type": "Suite",
         "nummer": 119,
-        "pris": 2500
+        "pris_per_natt": 800,
+        "type_rom": "Suite"
     },
     {
+        "type": "Suite",
         "nummer": 120,
-        "pris": 2500
+        "pris_per_natt": 800,
+        "type_rom": "Suite"
     }
 ]

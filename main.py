@@ -1,33 +1,28 @@
 from src.hotell import Hotell
-from src.rom import EnkeltRom, DobbeltRom, Suite
-from src.gjest import Gjest
-from src.booking import Booking
-from src.lagring import lagre_booking
+from src.lagring import lagre_rom
+from src.meny import meny, opprett_booking, avbestill_booking, vis_bookinger, kalender
 
 h = Hotell("Grand Hotel", "Storgata 1", [], [])
 
-for nummer in range(100, 121):
-    if nummer <= 110:
-        h.legg_til_rom(EnkeltRom(nummer, 800))
-    elif nummer <= 118:
-        h.legg_til_rom(DobbeltRom(nummer, 1200))
-    else:
-        h.legg_til_rom(Suite(nummer, 2500))
-        
-main_input = input("Skriv 'b' for å opprette en booking eller 'a' for å avbestille: ").lower()
+#ai
+if not h.rom_liste:
+    h.fyll_standardrom()
+    lagre_rom(h.rom_liste)
 
-if main_input == 'b':
-    booking1 = Booking(("Ola Nordmann"), 101, (2024, 6, 1), (2024, 6, 5), Booking.lag_booking_id(1))
-    h.legg_til_booking(booking1)
-elif main_input == 'a':
-    booking_id = input("Skriv inn booking-ID for avbestilling: ")
-    if h.avbestill_booking(booking_id):
-        print(f"Booking med ID {booking_id} er avbestilt.")
-        h.lagre_booking()
+
+meny_valg = meny
+while meny_valg != "4":
+    meny_valg = meny()
+    if meny_valg == "1":
+        opprett_booking(h)
+    elif meny_valg == "2":
+        avbestill_booking(h)
+    elif meny_valg == "3":
+        vis_bookinger(h)
+    elif meny_valg == "4":
+        print("Avslutter programmet.")
     else:
-        print(f"Fant ingen booking med ID {booking_id}.")
-else:
-    print("Ugyldig valg.")
+        print("Ugyldig valg. Prøv igjen.")
 
 
 

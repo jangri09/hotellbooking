@@ -1,0 +1,182 @@
+import os
+import time
+from datetime import date
+from src.booking import Booking
+import calendar
+from src.lagring import lagre_rom, last_rom, lagre_bookinger, last_bookinger
+from datetime import date
+import msvcrt
+
+def meny():
+    tom_skjerm()
+    print("Velkommen til hotellbooking-systemet!")
+    print("1. Opprett booking")
+    print("2. Avbestill booking")
+    print("3. Vis bookinger")
+    print("4. Avslutt")
+
+    input_valg = input("Velg et alternativ (1-4): ")
+    return input_valg
+
+from datetime import date, timedelta
+
+#ai hjelp
+def opprett_booking(hotell):
+    tom_skjerm()
+    gjest_navn = input("Skriv inn gjestens navn: ").strip()
+    if not gjest_navn:
+        print("Navnet kan ikke være tomt.")
+        input("Trykk Enter for å gå tilbake til menyen.")
+        return
+
+    try:
+        rom_nummer = int(input("Skriv inn romnummer: "))
+    except ValueError:
+        print("Romnummer må være et tall.")
+        input("Trykk Enter for å gå tilbake til menyen.")
+        return
+    if hotell.finn_rom(rom_nummer) is None:
+        print(f"Rom {rom_nummer} finnes ikke.")
+        input("Trykk Enter for å gå tilbake til menyen.")
+        return
+    input("Trykk Enter for å velge innsjekk-dato")
+    while True:
+        innsjekk_dato = velg_dato()
+        if innsjekk_dato is None:
+            print("Avbrutt.")
+            input("Trykk Enter for å gå tilbake til menyen.")
+            return
+        elif sjekk_sjekking(innsjekk_dato) is False:
+            input("Trykk Enter for å velge en ny dato.")
+            continue
+        else:
+            break
+
+    print(f"Dato til innsjekk: {innsjekk_dato}")
+
+    input("Trykk Enter for å velge utsjekk-dato")
+    while True:
+        utsjekk_dato = velg_dato()
+        if utsjekk_dato is None:
+            print("Avbrutt.")
+            input("Trykk Enter for å gå tilbake til menyen.")
+            return
+        elif sjekk_sjekking(innsjekk_dato, utsjekk_dato) is False:
+            input("Trykk Enter for å velge en ny dato.")
+            continue
+        else:
+            break
+    print(f"Dato til utsjekk: {utsjekk_dato}")
+
+    booking_id = Booking.lag_booking_id()
+    ny_booking = Booking(gjest_navn, rom_nummer, innsjekk_dato, utsjekk_dato, booking_id)
+    hotell.legg_til_booking(ny_booking)
+    lagre_bookinger(hotell.booking_liste)
+    print(f"Booking opprettet med ID: {booking_id}")
+    input("Trykk Enter for å gå tilbake til menyen.")
+
+
+def sjekk_sjekking(innsjekk_dato=None, utsjekk_dato=None):
+    if utsjekk_dato is None:
+        if innsjekk_dato < date.today():
+            print("Innsjekk kan ikke være i fortiden")
+            return False
+        else:
+            return True
+    elif utsjekk_dato <= innsjekk_dato:
+        print("Utsjekk må være etter innsjekk")
+        return False
+    elif utsjekk_dato < date.today():
+        print("Utsjekk kan ikke være i fortiden")
+        return False
+    else:
+        return True
+
+def avbestill_booking(hotell):
+    tom_skjerm()
+    booking_id = input("Skriv inn booking-ID for avbestilling: ")
+    if hotell.avbestill_booking(booking_id):
+        print(f"Booking med ID {booking_id} er avbestilt.")
+        lagre_bookinger(hotell.booking_liste)
+    else:
+        print(f"Fant ingen booking med ID {booking_id}.")
+
+def vis_bookinger(hotell):
+    tom_skjerm()
+    if not hotell.booking_liste:
+        print("Ingen bookinger funnet.")
+        return
+
+    for booking in hotell.booking_liste:
+        print(f"Booking ID: {booking.booking_id}, Gjest: {booking.gjest}, Rom: {booking.rom}, "
+              f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, "
+              f"Avbestilt: {'Ja' if booking.avbestilt else 'Nei'}")
+
+RØD = "\033[91m"
+GULE = "\033[93m"
+NULLSTILL = "\033[0m"
+MAANEDER = ["Januar", "Februar", "Mars", "April", "Mai", "Juni", "Juli",
+            "August", "September", "Oktober", "November", "Desember"]
+def tom_skjerm():
+    os.system("cls")
+
+def neste_dag(dato):
+    if dato.month == 12 and dato.day == 31:
+        return date(dato.year + 1, 1, 1)
+    elif dato.day == calendar.monthrange(dato.year, dato.month)[1]:
+        return date(dato.year, dato.month + 1, 1)
+    else:
+        return date(dato.year, dato.month, dato.day + 1)
+
+def forrige_dag(dato):
+    if dato.month == 1 and dato.day == 1:
+        return date(dato.year - 1, 12, 31)
+    elif dato.day == 1:
+        return date(dato.year, dato.month - 1, calendar.monthrange(dato.year, dato.month - 1)[1])
+    else:
+        return date(dato.year, dato.month, dato.day - 1)
+
+#ai
+def kalender(år, måned, valgt_dato=None):
+    i_dag = date.today()
+    print(f"{MAANEDER[måned - 1]} {år}")
+    print("Ma Ti On To Fr Lø Sø")
+    for uke in calendar.monthcalendar(år, måned):
+        linje = ""
+        for dag in uke:
+            if dag == 0:
+                tekst = "  "
+            else:
+                tekst = f"{dag:>2}"
+                if date(år, måned, dag) == i_dag:
+                    tekst = RØD + tekst + NULLSTILL
+                if date(år, måned, dag) == valgt_dato:
+                    tekst = GULE + tekst + NULLSTILL
+            linje += tekst + " "
+        print(linje)
+
+#ai hjelp
+def velg_dato(tidligste=None):
+    i_dag = date.today()
+    if tidligste is None:
+        tidligste = i_dag
+    valgt_dato = tidligste
+    os.system("")  # slår på farger i eldre Windows-terminaler
+
+    while True:
+        tom_skjerm()
+        kalender(valgt_dato.year, valgt_dato.month, valgt_dato)
+        print("\nPil venstre/høyre: bytt dag | Enter: velg dag | Esc: avbryt")
+
+        tast = msvcrt.getwch()
+        if tast in ("\x00", "\xe0"):          # spesialtast, les tegn nr. 2
+            pil = msvcrt.getwch()
+            if pil == "M":              # høyre
+             valgt_dato = neste_dag (valgt_dato)
+            elif pil == "K":                  # venstre
+             valgt_dato = forrige_dag (valgt_dato)
+        elif tast == "\r":                    # Enter
+            return valgt_dato
+        elif tast == "\x1b":                  # Esc
+            return None
+
