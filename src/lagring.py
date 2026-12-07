@@ -40,7 +40,10 @@ def last_rom(filnavn="data/rom.json"):
 
 
 def lagre_bookinger(booking_liste, filnavn="data/booking.json"):
-    _skriv(filnavn, [b.til_dict() for b in booking_liste])
+    lagret = {d["booking_id"]: d for d in _les(filnavn)}   # alt som ligger i filen
+    for b in booking_liste:
+        lagret[b.booking_id] = b.til_dict()                # ny legges til, eksisterende oppdateres
+    _skriv(filnavn, list(lagret.values()))
 
 
 def last_bookinger(filnavn="data/booking.json"):

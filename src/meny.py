@@ -167,6 +167,8 @@ def velg_dato(tidligste=None):
         tom_skjerm()
         kalender(valgt_dato.year, valgt_dato.month, valgt_dato)
         print("\nPil venstre/høyre: bytt dag | Enter: velg dag | Esc: avbryt")
+        print("Rød: i dag | Gul: valgt dato")
+        print(f"Valgt dato: {valgt_dato}")
 
         tast = msvcrt.getwch()
         if tast in ("\x00", "\xe0"):          # spesialtast, les tegn nr. 2
