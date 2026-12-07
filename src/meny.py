@@ -3,7 +3,7 @@ import time
 from datetime import date
 from src.booking import Booking
 import calendar
-from src.lagring import lagre_rom, last_rom, lagre_bookinger, last_bookinger
+from src.lagring import lagre_rom, last_rom, lagre_bookinger, last_bookinger, finn_ledige_rom
 from datetime import date
 import msvcrt
 
@@ -29,16 +29,6 @@ def opprett_booking(hotell):
         input("Trykk Enter for å gå tilbake til menyen.")
         return
 
-    try:
-        rom_nummer = int(input("Skriv inn romnummer: "))
-    except ValueError:
-        print("Romnummer må være et tall.")
-        input("Trykk Enter for å gå tilbake til menyen.")
-        return
-    if hotell.finn_rom(rom_nummer) is None:
-        print(f"Rom {rom_nummer} finnes ikke.")
-        input("Trykk Enter for å gå tilbake til menyen.")
-        return
     input("Trykk Enter for å velge innsjekk-dato")
     while True:
         innsjekk_dato = velg_dato()
@@ -67,7 +57,27 @@ def opprett_booking(hotell):
         else:
             break
     print(f"Dato til utsjekk: {utsjekk_dato}")
-
+    while True:
+        try:
+            valg = input(f"Hvilken type rom ønsker du? \n1. EnkeltRom \n2. DobbeltRom \n3. Suite \nVelg (1-3): ")
+            if valg == "1":
+                type_rom = "EnkeltRom"
+            elif valg == "2":
+                type_rom = "DobbeltRom"
+            elif valg == "3":
+                type_rom = "Suite"
+            else:
+                raise ValueError("Ugyldig valg. Velg 1, 2 eller 3.")
+            break
+        except ValueError as e:
+            print(e)
+            input("Trykk Enter for å prøve igjen.")
+    ledige = finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, type_rom)
+    if not ledige:
+        print("Beklager, ingen ledige rom av denne typen i valgt periode.")
+        return 
+    rom_nummer = ledige[0].nummer 
+    print(f"Rom {rom_nummer} er valgt for booking.")
     booking_id = Booking.lag_booking_id()
     ny_booking = Booking(gjest_navn, rom_nummer, innsjekk_dato, utsjekk_dato, booking_id)
     hotell.legg_til_booking(ny_booking)

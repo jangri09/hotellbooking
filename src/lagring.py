@@ -61,3 +61,18 @@ def last_bookinger(filnavn="data/booking.json"):
         except (KeyError, ValueError, TypeError):
             print(f"Hoppet over ugyldig booking i filen: {d}")
     return resultat
+
+def ledige_rom(hotell, innsjekk_dato, utsjekk_dato):
+    ledige = []
+    for rom in hotell.rom_liste:
+        if all(not (b.innsjekk_dato < utsjekk_dato and b.utsjekk_dato > innsjekk_dato) for b in hotell.booking_liste if b.rom == rom.nummer and not b.avbestilt):
+            ledige.append(rom)
+    return ledige
+
+#ai hjelp return
+def finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, type_rom):
+    ledige = ledige_rom(hotell, innsjekk_dato, utsjekk_dato)
+    return [
+        rom for rom in ledige
+        if type(rom).__name__.lower() == type_rom.lower()
+    ]
