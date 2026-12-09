@@ -25,5 +25,14 @@
         "booking_id": "1796853535",
         "avbestilt": false,
         "avbestillingsdato": null
+    },
+    {
+        "gjest": "Isabel",
+        "rom": 120,
+        "innsjekk_dato": "2026-12-11",
+        "utsjekk_dato": "2026-12-13",
+        "booking_id": "1796853812",
+        "avbestilt": false,
+        "avbestillingsdato": null
     }
 ]

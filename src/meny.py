@@ -2,7 +2,7 @@ import os
 from datetime import date
 from src.booking import Booking
 import calendar
-from src.lagring import lagre_rom, last_rom, lagre_bookinger, last_bookinger, finn_ledige_rom
+from src.lagring import lagre_bookinger, finn_ledige_rom
 from datetime import date, timedelta
 import msvcrt
 
@@ -25,8 +25,8 @@ def opprett_booking(hotell):
         gjest_navn = input("Skriv inn gjestens navn: ").strip()
         if not gjest_navn:
             print("Navnet kan ikke være tomt.")
-            input("Trykk Enter for å gå tilbake til menyen.")
-            return
+            input("Trykk Enter for å prøve igjen.")
+            continue
         elif len(gjest_navn) < 2:
             print("Navnet må være minst 2 tegn langt.")
             input("Trykk Enter for å prøve igjen.")
@@ -83,7 +83,8 @@ def opprett_booking(hotell):
     ledige = finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, type_rom)
     if not ledige:
         print("Beklager, ingen ledige rom av denne typen i valgt periode.")
-        return 
+        input("Trykk Enter for å gå tilbake til menyen.")
+        return
     rom_nummer = ledige[0].nummer 
     print(f"Rom {rom_nummer} er valgt for booking.")
     booking_id = Booking.lag_booking_id()
@@ -125,8 +126,7 @@ def vis_bookinger(hotell):
             continue
         else:
             print(f"Booking ID: {booking.booking_id}, Gjest: {booking.gjest}, Rom: {booking.rom}, "
-                f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, "
-                f"Avbestilt: {'Ja' if booking.avbestilt else 'Nei'}")
+                f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, ")
     input("Trykk Enter for å gå tilbake til menyen.")
 
 RØD = "\033[91m"
