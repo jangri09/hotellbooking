@@ -65,7 +65,11 @@ def last_bookinger(filnavn="data/booking.json"):
 def ledige_rom(hotell, innsjekk_dato, utsjekk_dato):
     ledige = []
     for rom in hotell.rom_liste:
-        if all(not (b.innsjekk_dato < utsjekk_dato and b.utsjekk_dato > innsjekk_dato) for b in hotell.booking_liste if b.rom == rom.nummer and not b.avbestilt):
+        if all(not (b.innsjekk_dato < utsjekk_dato and 
+                    b.utsjekk_dato > innsjekk_dato) 
+                    for b in hotell.booking_liste 
+                    if b.rom == rom.nummer and 
+                    not b.avbestilt):
             ledige.append(rom)
     return ledige
 

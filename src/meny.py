@@ -1,11 +1,11 @@
 import os
-import time
 from datetime import date
 from src.booking import Booking
 import calendar
 from src.lagring import lagre_rom, last_rom, lagre_bookinger, last_bookinger, finn_ledige_rom
-from datetime import date
+from datetime import date, timedelta
 import msvcrt
+
 
 def meny():
     tom_skjerm()
@@ -14,21 +14,29 @@ def meny():
     print("2. Avbestill booking")
     print("3. Vis bookinger")
     print("4. Avslutt")
-
     input_valg = input("Velg et alternativ (1-4): ")
     return input_valg
 
-from datetime import date, timedelta
 
 #ai hjelp
 def opprett_booking(hotell):
     tom_skjerm()
-    gjest_navn = input("Skriv inn gjestens navn: ").strip()
-    if not gjest_navn:
-        print("Navnet kan ikke være tomt.")
-        input("Trykk Enter for å gå tilbake til menyen.")
-        return
-
+    while True:
+        gjest_navn = input("Skriv inn gjestens navn: ").strip()
+        if not gjest_navn:
+            print("Navnet kan ikke være tomt.")
+            input("Trykk Enter for å gå tilbake til menyen.")
+            return
+        elif len(gjest_navn) < 2:
+            print("Navnet må være minst 2 tegn langt.")
+            input("Trykk Enter for å prøve igjen.")
+            continue
+        elif not all(x.isalpha() or x.isspace() for x in gjest_navn):
+            print("Navnet kan kun inneholde bokstaver og mellomrom.")
+            input("Trykk Enter for å prøve igjen.")
+            continue
+        else:
+            break
     input("Trykk Enter for å velge innsjekk-dato")
     while True:
         innsjekk_dato = velg_dato()
@@ -44,9 +52,9 @@ def opprett_booking(hotell):
 
     print(f"Dato til innsjekk: {innsjekk_dato}")
 
-    input("Trykk Enter for å velge utsjekk-dato")
     while True:
-        utsjekk_dato = velg_dato()
+        utsjekk_dato = velg_dato(innsjekk_dato)
+        print(f"Dato til innsjekk: {innsjekk_dato}")
         if utsjekk_dato is None:
             print("Avbrutt.")
             input("Trykk Enter for å gå tilbake til menyen.")
@@ -86,21 +94,16 @@ def opprett_booking(hotell):
     input("Trykk Enter for å gå tilbake til menyen.")
 
 
-def sjekk_sjekking(innsjekk_dato=None, utsjekk_dato=None):
-    if utsjekk_dato is None:
-        if innsjekk_dato < date.today():
+def sjekk_sjekking(innsjekk, utsjekk=None):
+    if utsjekk is None:
+        if innsjekk < date.today():
             print("Innsjekk kan ikke være i fortiden")
             return False
-        else:
-            return True
-    elif utsjekk_dato <= innsjekk_dato:
+        return True
+    if utsjekk <= innsjekk:
         print("Utsjekk må være etter innsjekk")
         return False
-    elif utsjekk_dato < date.today():
-        print("Utsjekk kan ikke være i fortiden")
-        return False
-    else:
-        return True
+    return True
 
 def avbestill_booking(hotell):
     tom_skjerm()
@@ -118,9 +121,13 @@ def vis_bookinger(hotell):
         return
 
     for booking in hotell.booking_liste:
-        print(f"Booking ID: {booking.booking_id}, Gjest: {booking.gjest}, Rom: {booking.rom}, "
-              f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, "
-              f"Avbestilt: {'Ja' if booking.avbestilt else 'Nei'}")
+        if booking.avbestilt:
+            continue
+        else:
+            print(f"Booking ID: {booking.booking_id}, Gjest: {booking.gjest}, Rom: {booking.rom}, "
+                f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, "
+                f"Avbestilt: {'Ja' if booking.avbestilt else 'Nei'}")
+    input("Trykk Enter for å gå tilbake til menyen.")
 
 RØD = "\033[91m"
 GULE = "\033[93m"
@@ -147,7 +154,7 @@ def forrige_dag(dato):
         return date(dato.year, dato.month, dato.day - 1)
 
 #ai
-def kalender(år, måned, valgt_dato=None):
+def kalender(år, måned, valgt_dato=None, innsjekk=None):
     i_dag = date.today()
     print(f"{MAANEDER[måned - 1]} {år}")
     print("Ma Ti On To Fr Lø Sø")
@@ -162,6 +169,8 @@ def kalender(år, måned, valgt_dato=None):
                     tekst = RØD + tekst + NULLSTILL
                 if date(år, måned, dag) == valgt_dato:
                     tekst = GULE + tekst + NULLSTILL
+                if date(år, måned, dag) == innsjekk:
+                    tekst = GULE + tekst + NULLSTILL
             linje += tekst + " "
         print(linje)
 
@@ -175,7 +184,7 @@ def velg_dato(tidligste=None):
 
     while True:
         tom_skjerm()
-        kalender(valgt_dato.year, valgt_dato.month, valgt_dato)
+        kalender(valgt_dato.year, valgt_dato.month, valgt_dato, innsjekk=tidligste)
         print("\nPil venstre/høyre: bytt dag | Enter: velg dag | Esc: avbryt")
         print("Rød: i dag | Gul: valgt dato")
         print(f"Valgt dato: {valgt_dato}")

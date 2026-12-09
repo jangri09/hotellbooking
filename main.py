@@ -1,14 +1,13 @@
 from src.hotell import Hotell
-from src.lagring import lagre_rom
-from src.meny import meny, opprett_booking, avbestill_booking, vis_bookinger, kalender
+from src.lagring import lagre_rom, last_rom, last_bookinger
+from src.meny import meny, opprett_booking, avbestill_booking, vis_bookinger
 
-h = Hotell("Grand Hotel", "Storgata 1", [], [])
+h = Hotell("Grand Hotel", "Storgata 1", last_rom(), last_bookinger())
 
 #ai
 if not h.rom_liste:
     h.fyll_standardrom()
     lagre_rom(h.rom_liste)
-
 
 meny_valg = meny
 while meny_valg != "4":
