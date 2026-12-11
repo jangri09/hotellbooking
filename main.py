@@ -9,16 +9,16 @@ if not h.rom_liste:
     h.fyll_standardrom()
     lagre_rom(h.rom_liste)
 
-meny_valg = meny
-while meny_valg != "4":
+while True:
     meny_valg = meny()
-    if meny_valg == "1":
+    if meny_valg == 0:
         opprett_booking(h)
-    elif meny_valg == "2":
+    elif meny_valg == 1:
         avbestill_booking(h)
-    elif meny_valg == "3":
+    elif meny_valg == 2:
         vis_bookinger(h)
-    elif meny_valg == "4":
+    elif meny_valg == 4:
         print("Avslutter programmet.")
+        break
     else:
         print("Ugyldig valg. Prøv igjen.")

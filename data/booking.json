@@ -70,5 +70,14 @@
         "booking_id": "1796979909",
         "avbestilt": false,
         "avbestillingsdato": null
+    },
+    {
+        "gjest": "Jacob",
+        "rom": 113,
+        "innsjekk_dato": "2026-12-12",
+        "utsjekk_dato": "2026-12-14",
+        "booking_id": "1796983131",
+        "avbestilt": false,
+        "avbestillingsdato": null
     }
 ]

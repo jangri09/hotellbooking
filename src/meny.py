@@ -3,21 +3,42 @@ from datetime import date
 from src.booking import Booking
 import calendar
 from src.lagring import lagre_bookinger, finn_ledige_rom
-from datetime import date, timedelta
+from datetime import date
 import msvcrt
-
 
 def meny():
     tom_skjerm()
     print("Velkommen til hotellbooking-systemet!")
-    print("1. Opprett booking")
-    print("2. Avbestill booking")
-    print("3. Vis bookinger")
-    print("4. Avslutt")
-    input_valg = input("Velg et alternativ (1-4): ")
-    return input_valg
+    valg = velg_fra_liste(["Opprett booking", "Avbestill booking", "Vis bookinger"])
+    return valg
 
-
+#ai
+def velg_fra_liste(elementer):
+    valgt = 0
+    while True:
+        tom_skjerm()
+        print("Bruk piltastene for å navigere og Enter for å velge.")
+        print("Trykk Esc for å avbryte.")
+        for i, element in enumerate(elementer):
+            if i == valgt:
+                print(f"> {element}")
+            else:
+                print(f"  {element}")
+        tast = msvcrt.getwch()
+        if tast in ("\x00", "\xe0"):
+            pil = msvcrt.getwch()
+            if pil == "H":               # opp
+                valgt -= 1
+                if valgt < 0:
+                    valgt = len(elementer) - 1
+            elif pil == "P":             # ned
+                valgt += 1
+                if valgt >= len(elementer):
+                    valgt = 0
+        elif tast == "\r":
+            return valgt                   # hva vil du gi tilbake, indeksen eller elementet?
+        elif tast == "\x1b":
+            return 4
 #ai hjelp
 def opprett_booking(hotell):
     tom_skjerm()
@@ -65,14 +86,15 @@ def opprett_booking(hotell):
             break
     print(f"Dato til innsjekk: {innsjekk_dato}")
     print(f"Dato til utsjekk: {utsjekk_dato}")
+    print("Velg type rom:")
     while True:
         try:
-            valg = input(f"Hvilken type rom ønsker du? \n1. EnkeltRom \n2. DobbeltRom \n3. Suite \nVelg (1-3): ")
-            if valg == "1":
+            valg = velg_fra_liste(["EnkeltRom", "DobbeltRom", "Suite"])
+            if valg == 0:
                 type_rom = "EnkeltRom"
-            elif valg == "2":
+            elif valg == 1:
                 type_rom = "DobbeltRom"
-            elif valg == "3":
+            elif valg == 2:
                 type_rom = "Suite"
             else:
                 raise ValueError("Ugyldig valg. Velg 1, 2 eller 3.")
@@ -94,7 +116,6 @@ def opprett_booking(hotell):
     print(f"Booking opprettet med ID: {booking_id}")
     print(f"Pris for oppholdet: {ny_booking.total_pris(hotell.finn_rom(rom_nummer))} kr")
     input("Trykk Enter for å gå tilbake til menyen.")
-
 
 def sjekk_sjekking(innsjekk, utsjekk=None):
     if utsjekk is None:
@@ -118,12 +139,11 @@ def avbestill_booking(hotell):
 
 def vis_bookinger(hotell):
     tom_skjerm()
-    valg = input("1. Vis alle bookinger " \
-    "\n2. Vis bookinger for en spesifikk gjest " \
-    "\n3. Gå tilbake til menyen" \
-    "\nVelg (1-3): ")
+    valg = velg_fra_liste(["Vis alle bookinger " \
+    "Vis bookinger for en spesifikk gjest " \
+    "Gå tilbake til menyen"])
     while True:
-        if valg == "1":
+        if valg == 0:
             if not hotell.booking_liste:
                 print("Ingen bookinger funnet.")
                 input("Trykk Enter for å gå tilbake til menyen.")
@@ -136,7 +156,7 @@ def vis_bookinger(hotell):
                         f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, ")
             input("Trykk Enter for å gå tilbake til menyen.")
             break
-        elif valg == "2":
+        elif valg == 1:
             valgt_gjest = input("Skriv inn gjestens navn for å se bookinger: ").strip()
             gjest_bookinger = hotell.bookinger_for_gjest(valgt_gjest)
             if not gjest_bookinger:
@@ -151,11 +171,11 @@ def vis_bookinger(hotell):
                         f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, ")
             input("Trykk Enter for å gå tilbake til menyen.")
             break
-        elif valg == "3":
+        elif valg == 2:
             return
         else:
             print("Ugyldig valg. Prøv igjen.")
-            valg = input("1. Vis alle bookinger \n2. Vis bookinger for en spesifikk gjest \n3. Gå tilbake til menyen")
+            continue
 
 RØD = "\033[91m"
 GULE = "\033[93m"
