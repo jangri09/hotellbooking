@@ -2,7 +2,7 @@ from src.hotell import Hotell
 from src.lagring import lagre_rom, last_rom, last_bookinger
 from src.meny import meny, opprett_booking, avbestill_booking, vis_bookinger
 
-h = Hotell("Grand Hotel", "Storgata 1", last_rom(), last_bookinger())
+h = Hotell("The Grand Budapest Hotel", "Storgata 1", last_rom(), last_bookinger())
 
 #ai
 if not h.rom_liste:
@@ -22,8 +22,3 @@ while meny_valg != "4":
         print("Avslutter programmet.")
     else:
         print("Ugyldig valg. Prøv igjen.")
-
-
-
-
-

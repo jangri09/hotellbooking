@@ -13,7 +13,7 @@ class Booking:
     def avbestill(self):
         self.avbestillingsdato = date.today()
         self.avbestilt = True
-
+    #ai
     @staticmethod
     def lag_booking_id():
         import time
@@ -29,4 +29,8 @@ class Booking:
             "avbestilt": self.avbestilt,
             "avbestillingsdato": self.avbestillingsdato.isoformat() if self.avbestillingsdato else None,
         }
+
+    def total_pris(self, rom):
+        antall_netter = (self.utsjekk_dato - self.innsjekk_dato).days
+        return rom.beregn_pris(antall_netter)
 

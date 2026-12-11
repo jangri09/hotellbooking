@@ -54,7 +54,6 @@ def opprett_booking(hotell):
 
     while True:
         utsjekk_dato = velg_dato(innsjekk_dato)
-        print(f"Dato til innsjekk: {innsjekk_dato}")
         if utsjekk_dato is None:
             print("Avbrutt.")
             input("Trykk Enter for å gå tilbake til menyen.")
@@ -64,6 +63,7 @@ def opprett_booking(hotell):
             continue
         else:
             break
+    print(f"Dato til innsjekk: {innsjekk_dato}")
     print(f"Dato til utsjekk: {utsjekk_dato}")
     while True:
         try:
@@ -92,6 +92,7 @@ def opprett_booking(hotell):
     hotell.legg_til_booking(ny_booking)
     lagre_bookinger(hotell.booking_liste)
     print(f"Booking opprettet med ID: {booking_id}")
+    print(f"Pris for oppholdet: {ny_booking.total_pris(hotell.finn_rom(rom_nummer))} kr")
     input("Trykk Enter for å gå tilbake til menyen.")
 
 
@@ -117,17 +118,44 @@ def avbestill_booking(hotell):
 
 def vis_bookinger(hotell):
     tom_skjerm()
-    if not hotell.booking_liste:
-        print("Ingen bookinger funnet.")
-        return
-
-    for booking in hotell.booking_liste:
-        if booking.avbestilt:
-            continue
+    valg = input("1. Vis alle bookinger " \
+    "\n2. Vis bookinger for en spesifikk gjest " \
+    "\n3. Gå tilbake til menyen" \
+    "\nVelg (1-3): ")
+    while True:
+        if valg == "1":
+            if not hotell.booking_liste:
+                print("Ingen bookinger funnet.")
+                input("Trykk Enter for å gå tilbake til menyen.")
+                return
+            for booking in hotell.booking_liste:
+                if booking.avbestilt:
+                    continue
+                else:
+                    print(f"Booking ID: {booking.booking_id}, Gjest: {booking.gjest}, Rom: {booking.rom}, "
+                        f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, ")
+            input("Trykk Enter for å gå tilbake til menyen.")
+            break
+        elif valg == "2":
+            valgt_gjest = input("Skriv inn gjestens navn for å se bookinger: ").strip()
+            gjest_bookinger = hotell.bookinger_for_gjest(valgt_gjest)
+            if not gjest_bookinger:
+                print(f"Ingen bookinger funnet for gjesten {valgt_gjest}.")
+                input("Trykk Enter for å gå tilbake til menyen.")
+                return
+            for booking in gjest_bookinger:
+                if booking.avbestilt:
+                    continue
+                else:
+                    print(f"Booking ID: {booking.booking_id}, Gjest: {booking.gjest}, Rom: {booking.rom}, "
+                        f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, ")
+            input("Trykk Enter for å gå tilbake til menyen.")
+            break
+        elif valg == "3":
+            return
         else:
-            print(f"Booking ID: {booking.booking_id}, Gjest: {booking.gjest}, Rom: {booking.rom}, "
-                f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, ")
-    input("Trykk Enter for å gå tilbake til menyen.")
+            print("Ugyldig valg. Prøv igjen.")
+            valg = input("1. Vis alle bookinger \n2. Vis bookinger for en spesifikk gjest \n3. Gå tilbake til menyen")
 
 RØD = "\033[91m"
 GULE = "\033[93m"

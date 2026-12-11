@@ -1,4 +1,4 @@
-from src.booking import Booking
+
 from src.rom import EnkeltRom, DobbeltRom, Suite
 
 class Hotell:
@@ -28,8 +28,6 @@ class Hotell:
         if self.finn_booking(booking.booking_id) is not None:
             raise ValueError(f"Booking {booking.booking_id} finnes allerede")
         self.booking_liste.append(booking)
- 
-
 
     def finn_rom(self, rom_nummer):
         for rom in self.rom_liste:
@@ -42,6 +40,9 @@ class Hotell:
             if booking.booking_id == booking_id:
                 return booking
         return None
+
+    def bookinger_for_gjest(self, gjest_navn):
+        return [b for b in self.booking_liste if b.gjest.lower() == gjest_navn.lower()]
 
     def avbestill_booking(self, booking_id):
         booking = self.finn_booking(booking_id)

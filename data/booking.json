@@ -34,5 +34,41 @@
         "booking_id": "1796853812",
         "avbestilt": false,
         "avbestillingsdato": null
+    },
+    {
+        "gjest": "Jan",
+        "rom": 119,
+        "innsjekk_dato": "2026-12-15",
+        "utsjekk_dato": "2026-12-18",
+        "booking_id": "1796977592",
+        "avbestilt": false,
+        "avbestillingsdato": null
+    },
+    {
+        "gjest": "sara",
+        "rom": 101,
+        "innsjekk_dato": "2026-12-12",
+        "utsjekk_dato": "2026-12-13",
+        "booking_id": "1796979427",
+        "avbestilt": false,
+        "avbestillingsdato": null
+    },
+    {
+        "gjest": "jan",
+        "rom": 112,
+        "innsjekk_dato": "2026-12-13",
+        "utsjekk_dato": "2026-12-15",
+        "booking_id": "1796979750",
+        "avbestilt": false,
+        "avbestillingsdato": null
+    },
+    {
+        "gjest": "filip",
+        "rom": 119,
+        "innsjekk_dato": "2026-12-24",
+        "utsjekk_dato": "2026-12-25",
+        "booking_id": "1796979909",
+        "avbestilt": false,
+        "avbestillingsdato": null
     }
 ]
