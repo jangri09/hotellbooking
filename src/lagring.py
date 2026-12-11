@@ -34,6 +34,7 @@ def last_rom(filnavn="data/rom.json"):
             print(f"Hoppet over ugyldig rom i filen: {d}")
     return resultat
 
+#ai hjelp
 def lagre_bookinger(booking_liste, filnavn="data/booking.json"):
     lagret = {d["booking_id"]: d for d in _les(filnavn)}   # alt som ligger i filen
     for b in booking_liste:
@@ -47,7 +48,8 @@ def last_bookinger(filnavn="data/booking.json"):
             b = Booking(d["gjest"], d["rom"],
                         date.fromisoformat(d["innsjekk_dato"]),
                         date.fromisoformat(d["utsjekk_dato"]),
-                        d["booking_id"])
+                        d["booking_id"],
+                        d["total_pris"])
             b.avbestilt = d["avbestilt"]
             if d["avbestillingsdato"]:
                 b.avbestillingsdato = date.fromisoformat(d["avbestillingsdato"])

@@ -51,3 +51,6 @@ class Hotell:
             return True
         return False
 
+    def bookinger_i_periode(self, start_dato, slutt_dato):
+        return [b for b in self.booking_liste if not b.avbestilt and b.innsjekk_dato < slutt_dato and b.utsjekk_dato > start_dato]
+

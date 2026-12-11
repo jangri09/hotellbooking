@@ -60,7 +60,7 @@ def opprett_booking(hotell):
             break
     input("Trykk Enter for å velge innsjekk-dato")
     while True:
-        innsjekk_dato = velg_dato()
+        innsjekk_dato = velg_dato(None, "Velg innsjekk-dato.")
         if innsjekk_dato is None:
             print("Avbrutt.")
             input("Trykk Enter for å gå tilbake til menyen.")
@@ -72,7 +72,7 @@ def opprett_booking(hotell):
             break
 
     while True:
-        utsjekk_dato = velg_dato(innsjekk_dato)
+        utsjekk_dato = velg_dato(innsjekk_dato, "velg utsjekk-dato:")
         if utsjekk_dato is None:
             print("Avbrutt.")
             input("Trykk Enter for å gå tilbake til menyen.")
@@ -137,6 +137,7 @@ def vis_bookinger(hotell):
     tom_skjerm()
     valg = velg_fra_liste(["Vis alle bookinger ", \
     "Vis bookinger for en spesifikk gjest ", \
+    "Vis bookinger i perioden ", \
     "Gå tilbake til menyen"])
     while True:
         if valg == 0:
@@ -168,6 +169,33 @@ def vis_bookinger(hotell):
             input("Trykk Enter for å gå tilbake til menyen.")
             break
         elif valg == 2:
+            while True:
+                innsjekk_dato = velg_dato(None, "Velg periode for å se bookinger.")
+                if innsjekk_dato is None:
+                    print("Avbrutt.")
+                    input("Trykk Enter for å prøve igjen.")
+                    return
+                else:
+                    break
+            while True:
+                utsjekk_dato = velg_dato(innsjekk_dato, "Velg periode for å se bookinger.")
+                if utsjekk_dato is None:
+                    print("Avbrutt.")
+                    input("Trykk Enter for å prøve igjen.")
+                    return
+                else:
+                    break
+            funnet_bookinger = hotell.bookinger_i_periode(innsjekk_dato, utsjekk_dato)
+            if not funnet_bookinger:
+                print(f"Ingen bookinger funnet i perioden {innsjekk_dato} til {utsjekk_dato}.")
+                input("Trykk Enter for å gå tilbake til menyen.")
+                return
+            for booking in funnet_bookinger:
+                print(f"Booking ID: {booking.booking_id}, Gjest: {booking.gjest}, Rom: {booking.rom}, "
+                    f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, Pris: {booking.total_pris} kr")
+            input("Trykk Enter for å gå tilbake til menyen.")
+            return
+        elif valg == 3:
             return
         else:
             print("Ugyldig valg. Prøv igjen.")
@@ -212,14 +240,14 @@ def kalender(år, måned, valgt_dato=None, innsjekk=None):
                 if date(år, måned, dag) == i_dag:
                     tekst = RØD + tekst + NULLSTILL
                 if date(år, måned, dag) == valgt_dato:
-                    tekst = GULE + tekst + NULLSTILL
+                    tekst = "[" + tekst + "]" + NULLSTILL
                 if date(år, måned, dag) == innsjekk:
                     tekst = GULE + tekst + NULLSTILL
             linje += tekst + " "
         print(linje)
 
 #ai hjelp
-def velg_dato(tidligste=None):
+def velg_dato(tidligste=None, tekst="Velg en dato:"):
     i_dag = date.today()
     if tidligste is None:
         tidligste = i_dag
@@ -228,6 +256,7 @@ def velg_dato(tidligste=None):
 
     while True:
         tom_skjerm()
+        print(tekst)
         kalender(valgt_dato.year, valgt_dato.month, valgt_dato, innsjekk=tidligste)
         print("\nPil venstre/høyre: bytt dag | Enter: velg dag | Esc: avbryt")
         print("Rød: i dag | Gul: valgt dato")

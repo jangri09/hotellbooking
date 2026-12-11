@@ -8,5 +8,15 @@
         "total_pris": 2900,
         "avbestilt": false,
         "avbestillingsdato": null
+    },
+    {
+        "gjest": "Jan",
+        "rom": 111,
+        "innsjekk_dato": "2026-12-14",
+        "utsjekk_dato": "2026-12-18",
+        "booking_id": "1797008011",
+        "total_pris": 3400,
+        "avbestilt": false,
+        "avbestillingsdato": null
     }
 ]
