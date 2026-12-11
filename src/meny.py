@@ -71,8 +71,6 @@ def opprett_booking(hotell):
         else:
             break
 
-    print(f"Dato til innsjekk: {innsjekk_dato}")
-
     while True:
         utsjekk_dato = velg_dato(innsjekk_dato)
         if utsjekk_dato is None:
@@ -86,10 +84,11 @@ def opprett_booking(hotell):
             break
     print(f"Dato til innsjekk: {innsjekk_dato}")
     print(f"Dato til utsjekk: {utsjekk_dato}")
-    print("Velg type rom:")
+    input("Trykk Enter for å velge type rom.")
     while True:
         try:
             valg = velg_fra_liste(["EnkeltRom", "DobbeltRom", "Suite"])
+            print("Velg type rom:")
             if valg == 0:
                 type_rom = "EnkeltRom"
             elif valg == 1:
@@ -134,13 +133,14 @@ def avbestill_booking(hotell):
     if hotell.avbestill_booking(booking_id):
         print(f"Booking med ID {booking_id} er avbestilt.")
         lagre_bookinger(hotell.booking_liste)
+        input("Trykk Enter for å gå tilbake til menyen.")
     else:
         print(f"Fant ingen booking med ID {booking_id}.")
 
 def vis_bookinger(hotell):
     tom_skjerm()
-    valg = velg_fra_liste(["Vis alle bookinger " \
-    "Vis bookinger for en spesifikk gjest " \
+    valg = velg_fra_liste(["Vis alle bookinger ", \
+    "Vis bookinger for en spesifikk gjest ", \
     "Gå tilbake til menyen"])
     while True:
         if valg == 0:

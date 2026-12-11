@@ -7,12 +7,10 @@ from src.booking import Booking
 
 ROM_TYPER = {"EnkeltRom": EnkeltRom, "DobbeltRom": DobbeltRom, "Suite": Suite}
 
-
 def _skriv(filnavn, data):
     os.makedirs(os.path.dirname(filnavn), exist_ok=True)
     with open(filnavn, "w", encoding="utf-8") as fil:
         json.dump(data, fil, indent=4, ensure_ascii=False)
-
 
 def _les(filnavn):
     try:
@@ -24,10 +22,8 @@ def _les(filnavn):
         print(f"{filnavn} er ødelagt. Starter med tom liste.")
         return []
 
-
 def lagre_rom(rom_liste, filnavn="data/rom.json"):
     _skriv(filnavn, [r.til_dict() for r in rom_liste])
-
 
 def last_rom(filnavn="data/rom.json"):
     resultat = []
@@ -38,13 +34,11 @@ def last_rom(filnavn="data/rom.json"):
             print(f"Hoppet over ugyldig rom i filen: {d}")
     return resultat
 
-
 def lagre_bookinger(booking_liste, filnavn="data/booking.json"):
     lagret = {d["booking_id"]: d for d in _les(filnavn)}   # alt som ligger i filen
     for b in booking_liste:
         lagret[b.booking_id] = b.til_dict()                # ny legges til, eksisterende oppdateres
     _skriv(filnavn, list(lagret.values()))
-
 
 def last_bookinger(filnavn="data/booking.json"):
     resultat = []
