@@ -43,7 +43,7 @@ def velg_fra_liste(elementer):
 def opprett_booking(hotell):
     tom_skjerm()
     while True:
-        gjest_navn = input("Skriv inn gjestens navn: ").strip()
+        gjest_navn = input("Skriv inn gjestens navn: ").strip().title()
         if not gjest_navn:
             print("Navnet kan ikke være tomt.")
             input("Trykk Enter for å prøve igjen.")
@@ -86,21 +86,17 @@ def opprett_booking(hotell):
     print(f"Dato til utsjekk: {utsjekk_dato}")
     input("Trykk Enter for å velge type rom.")
     while True:
-        try:
-            valg = velg_fra_liste(["EnkeltRom", "DobbeltRom", "Suite"])
-            print("Velg type rom:")
-            if valg == 0:
-                type_rom = "EnkeltRom"
-            elif valg == 1:
-                type_rom = "DobbeltRom"
-            elif valg == 2:
-                type_rom = "Suite"
-            else:
-                raise ValueError("Ugyldig valg. Velg 1, 2 eller 3.")
-            break
-        except ValueError as e:
-            print(e)
-            input("Trykk Enter for å prøve igjen.")
+        valg = velg_fra_liste(["EnkeltRom", "DobbeltRom", "Suite"])
+        print("Velg type rom:")
+        if valg == 0:
+            type_rom = "EnkeltRom"
+        elif valg == 1:
+            type_rom = "DobbeltRom"
+        elif valg == 2:
+            type_rom = "Suite"
+        else:
+            raise ValueError("Ugyldig valg. Velg 1, 2 eller 3.")
+        break
     ledige = finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, type_rom)
     if not ledige:
         print("Beklager, ingen ledige rom av denne typen i valgt periode.")
@@ -109,11 +105,11 @@ def opprett_booking(hotell):
     rom_nummer = ledige[0].nummer 
     print(f"Rom {rom_nummer} er valgt for booking.")
     booking_id = Booking.lag_booking_id()
-    ny_booking = Booking(gjest_navn, rom_nummer, innsjekk_dato, utsjekk_dato, booking_id)
+    ny_booking = Booking(gjest_navn, rom_nummer, innsjekk_dato, utsjekk_dato, booking_id, total_pris=ledige[0].beregn_pris((utsjekk_dato - innsjekk_dato).days))
     hotell.legg_til_booking(ny_booking)
     lagre_bookinger(hotell.booking_liste)
     print(f"Booking opprettet med ID: {booking_id}")
-    print(f"Pris for oppholdet: {ny_booking.total_pris(hotell.finn_rom(rom_nummer))} kr")
+    print(f"Pris for oppholdet: {ny_booking.total_pris} kr")
     input("Trykk Enter for å gå tilbake til menyen.")
 
 def sjekk_sjekking(innsjekk, utsjekk=None):
@@ -153,7 +149,7 @@ def vis_bookinger(hotell):
                     continue
                 else:
                     print(f"Booking ID: {booking.booking_id}, Gjest: {booking.gjest}, Rom: {booking.rom}, "
-                        f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, ")
+                        f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, Pris: {booking.total_pris} kr")
             input("Trykk Enter for å gå tilbake til menyen.")
             break
         elif valg == 1:
@@ -168,7 +164,7 @@ def vis_bookinger(hotell):
                     continue
                 else:
                     print(f"Booking ID: {booking.booking_id}, Gjest: {booking.gjest}, Rom: {booking.rom}, "
-                        f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, ")
+                        f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, Pris: {booking.total_pris} kr")
             input("Trykk Enter for å gå tilbake til menyen.")
             break
         elif valg == 2:
