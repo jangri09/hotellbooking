@@ -89,10 +89,22 @@ def opprett_booking(hotell):
         valg = velg_fra_liste(["EnkeltRom", "DobbeltRom", "Suite"])
         print("Velg type rom:")
         if valg == 0:
+            if not finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, "EnkeltRom"):
+                print("Beklager, ingen ledige EnkeltRom i valgt periode.")
+                input("Trykk Enter for å velge en annen type rom.")
+                continue
             type_rom = "EnkeltRom"
         elif valg == 1:
+            if not finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, "DobbeltRom"):
+                print("Beklager, ingen ledige Dobbeltrom i valgt periode.")
+                input("Trykk Enter for å velge en annen type rom.")
+                continue
             type_rom = "DobbeltRom"
         elif valg == 2:
+            if not finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, "Suite"):
+                print("Beklager, ingen ledige Suiter i valgt periode.")
+                input("Trykk Enter for å velge en annen type rom.")
+                continue
             type_rom = "Suite"
         else:
             raise ValueError("Ugyldig valg. Velg 1, 2 eller 3.")
@@ -201,11 +213,6 @@ def vis_bookinger(hotell):
             print("Ugyldig valg. Prøv igjen.")
             continue
 
-RØD = "\033[91m"
-GULE = "\033[93m"
-NULLSTILL = "\033[0m"
-MAANEDER = ["Januar", "Februar", "Mars", "April", "Mai", "Juni", "Juli",
-            "August", "September", "Oktober", "November", "Desember"]
 def tom_skjerm():
     os.system("cls")
 
@@ -225,7 +232,12 @@ def forrige_dag(dato):
     else:
         return date(dato.year, dato.month, dato.day - 1)
 
-#ai
+#ai hjelp
+RØD = "\033[91m"
+GULE = "\033[93m"
+NULLSTILL = "\033[0m"
+MAANEDER = ["Januar", "Februar", "Mars", "April", "Mai", "Juni", "Juli",
+            "August", "September", "Oktober", "November", "Desember"]
 def kalender(år, måned, valgt_dato=None, innsjekk=None):
     i_dag = date.today()
     print(f"{MAANEDER[måned - 1]} {år}")
