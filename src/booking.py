@@ -35,7 +35,4 @@ class Booking:
             "avbestillingsdato": self.avbestillingsdato.isoformat() if self.avbestillingsdato else None,
         }
 
-    def total_pris(self, rom):
-        antall_netter = (self.utsjekk_dato - self.innsjekk_dato).days
-        return rom.beregn_pris(antall_netter)
 

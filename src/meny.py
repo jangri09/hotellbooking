@@ -3,16 +3,16 @@ from datetime import date
 from src.booking import Booking
 import calendar
 from src.lagring import lagre_bookinger, finn_ledige_rom
-from datetime import date
 import msvcrt
 
 def meny():
     tom_skjerm()
     print("Velkommen til hotellbooking-systemet!")
-    valg = velg_fra_liste(["Opprett booking", "Avbestill booking", "Vis bookinger"])
+    valg = velg_fra_liste(["Opprett booking", "Avbestill booking", "Vis bookinger", "Avslutt programmet"])
     return valg
 
-#ai
+#AI-HJELP:
+#Jeg fikk hjelp fra Claude til å lage kode som bruker piltaster for å navigere i menyen og Enter for å velge et alternativ.
 def velg_fra_liste(elementer):
     valgt = 0
     while True:
@@ -126,15 +126,37 @@ def sjekk_sjekking(innsjekk, utsjekk=None):
         return False
     return True
 
+#AI-HJELP:
+#Jeg fikk hjelp fra Claude til å avbryte avbestillingsprosessen hvis brukeren trykker Esc, og til å håndtere ulike tilfeller som tom booking-ID, ugyldig input og allerede avbestilte bookinger.
 def avbestill_booking(hotell):
     tom_skjerm()
-    booking_id = input("Skriv inn booking-ID for avbestilling: ")
-    if hotell.avbestill_booking(booking_id):
-        print(f"Booking med ID {booking_id} er avbestilt.")
-        lagre_bookinger(hotell.booking_liste)
-        input("Trykk Enter for å gå tilbake til menyen.")
-    else:
-        print(f"Fant ingen booking med ID {booking_id}.")
+    while True:
+        booking_id = input("Skriv inn booking-ID for avbestilling: ")
+        if hotell.finn_booking(booking_id) and hotell.finn_booking(booking_id).avbestilt:
+            print(f"Booking med ID {booking_id} er allerede avbestilt.")
+            input("Trykk Enter for å gå tilbake til menyen.")
+            return
+        elif booking_id.strip() == "":
+            print("Booking-ID kan ikke være tom.")
+            input("Trykk Enter for å gå tilbake til menyen.")
+            return
+        elif not booking_id.isdigit():
+            print("Booking-ID må være et tall.")
+            input("Trykk Enter for å prøve igjen.")
+            continue
+        elif not booking_id:
+            print(f"Fant ingen booking med ID {booking_id}.")
+            input("Trykk Enter for å prøve igjen.")
+            continue
+        elif hotell.avbestill_booking(booking_id):
+            lagre_bookinger(hotell.booking_liste)
+            print(f"Booking med ID {booking_id} er avbestilt.")
+            input("Trykk Enter for å gå tilbake til menyen.")
+            return
+        else:
+            print(f"Fant ingen booking med ID {booking_id}.")
+            input("Trykk Enter for å prøve igjen.")
+            continue
 
 def vis_bookinger(hotell):
     tom_skjerm()
@@ -173,19 +195,26 @@ def vis_bookinger(hotell):
             break
         elif valg == 2:
             while True:
-                innsjekk_dato = velg_dato(None, "Velg periode for å se bookinger.")
+                innsjekk_dato = velg_dato(None, "Velg innsjekk-dato for perioden:")
                 if innsjekk_dato is None:
                     print("Avbrutt.")
-                    input("Trykk Enter for å prøve igjen.")
+                    input("Trykk Enter for å gå tilbake til menyen.")
                     return
+                elif sjekk_sjekking(innsjekk_dato) is False:
+                    input("Trykk Enter for å velge en ny dato.")
+                    continue
                 else:
                     break
+
             while True:
-                utsjekk_dato = velg_dato(innsjekk_dato, "Velg periode for å se bookinger.")
+                utsjekk_dato = velg_dato(innsjekk_dato, "velg utsjekk-dato for perioden:")
                 if utsjekk_dato is None:
                     print("Avbrutt.")
-                    input("Trykk Enter for å prøve igjen.")
+                    input("Trykk Enter for å gå tilbake til menyen.")
                     return
+                elif sjekk_sjekking(innsjekk_dato, utsjekk_dato) is False:
+                    input("Trykk Enter for å velge en ny dato.")
+                    continue
                 else:
                     break
             funnet_bookinger = hotell.bookinger_i_periode(innsjekk_dato, utsjekk_dato)
@@ -198,11 +227,8 @@ def vis_bookinger(hotell):
                     f"Innsjekk: {booking.innsjekk_dato}, Utsjekk: {booking.utsjekk_dato}, Pris: {booking.total_pris} kr")
             input("Trykk Enter for å gå tilbake til menyen.")
             return
-        elif valg == 3:
-            return
         else:
-            print("Ugyldig valg. Prøv igjen.")
-            continue
+            return
 
 def tom_skjerm():
     os.system("cls")
@@ -224,7 +250,7 @@ def forrige_dag(dato):
         return date(dato.year, dato.month, dato.day - 1)
 
 #AI-HJELP:
-#Jeg fikk hjelp fra Claude til å lage en kalenderfunksjon som viser en måned med ukenummer og fargekoder for dagens dato, valgt dato og innsjekk-dato. Dette gjør det enklere for brukeren å velge datoer visuelt.
+#Jeg fikk hjelp fra Claude til å lage en kalenderfunksjon som viser en måned med ukedag og fargekoder for dagens dato, valgt dato og innsjekk-dato. Dette gjør det enklere for brukeren å velge datoer visuelt.
 RØD = "\033[91m"
 GULE = "\033[93m"
 NULLSTILL = "\033[0m"

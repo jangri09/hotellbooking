@@ -18,6 +18,9 @@ while True:
         avbestill_booking(h)
     elif meny_valg == 2:
         vis_bookinger(h)
+    elif meny_valg == 3:
+        print("Avslutter programmet.")
+        break
     elif meny_valg == 4:
         print("Avslutter programmet.")
         break
