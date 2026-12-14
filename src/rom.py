@@ -6,7 +6,8 @@ class Rom:
     def beregn_pris(self, antall_netter):
         return self.pris_per_natt * antall_netter
 
-    #ai
+    #AI-HJELP:
+    #Claude foreslår å legge til en metode for å konvertere romobjektet til en ordbok, som kan være nyttig for lagring eller serialisering.
     def til_dict(self):
         return {"type": type(self).__name__, "nummer": self.nummer,
                 "pris_per_natt": self.pris_per_natt,

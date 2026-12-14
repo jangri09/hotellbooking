@@ -39,7 +39,9 @@ def velg_fra_liste(elementer):
             return valgt                   # hva vil du gi tilbake, indeksen eller elementet?
         elif tast == "\x1b":
             return 4
-#ai hjelp
+#AI-HJELP:
+#Jeg fikk hjelp fra Claude oppsettet for datovalg, med sjekk av innsjekk/utsjekk
+# via sjekk_sjekking(innsjekk, utsjekk) og tidligste-parameteren i velg_dato.
 def opprett_booking(hotell):
     tom_skjerm()
     while True:
@@ -107,23 +109,26 @@ def opprett_booking(hotell):
                 continue
             type_rom = "Suite"
         else:
-            raise ValueError("Ugyldig valg. Velg 1, 2 eller 3.")
-        break
-    ledige = finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, type_rom)
-    if not ledige:
-        print("Beklager, ingen ledige rom av denne typen i valgt periode.")
+            print("Avbrutt.")
+            input("Trykk Enter for å gå tilbake til menyen.")
+            return
+        ledige = finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, type_rom)
+        if not ledige:
+            print("Beklager, ingen ledige rom av denne typen i valgt periode.")
+            input("Trykk Enter for å gå tilbake til menyen.")
+            return
+        rom_nummer = ledige[0].nummer 
+        print(f"Rom {rom_nummer} er valgt for booking.")
+        booking_id = Booking.lag_booking_id()
+        ny_booking = Booking(gjest_navn, rom_nummer, innsjekk_dato, utsjekk_dato, booking_id, total_pris=ledige[0].beregn_pris((utsjekk_dato - innsjekk_dato).days))
+        hotell.legg_til_booking(ny_booking)
+        lagre_bookinger(hotell.booking_liste)
+        print(f"Booking opprettet med ID: {booking_id}")
+        print(f"Pris for oppholdet: {ny_booking.total_pris} kr")
         input("Trykk Enter for å gå tilbake til menyen.")
-        return
-    rom_nummer = ledige[0].nummer 
-    print(f"Rom {rom_nummer} er valgt for booking.")
-    booking_id = Booking.lag_booking_id()
-    ny_booking = Booking(gjest_navn, rom_nummer, innsjekk_dato, utsjekk_dato, booking_id, total_pris=ledige[0].beregn_pris((utsjekk_dato - innsjekk_dato).days))
-    hotell.legg_til_booking(ny_booking)
-    lagre_bookinger(hotell.booking_liste)
-    print(f"Booking opprettet med ID: {booking_id}")
-    print(f"Pris for oppholdet: {ny_booking.total_pris} kr")
-    input("Trykk Enter for å gå tilbake til menyen.")
 
+#Ai-HJELP:
+#Jeg fikk hjelp fra Claude til å lage en funksjon som sjekker om innsjekk og utsjekk-datoer er gyldige. Den returnerer False hvis innsjekk er i fortiden eller hvis utsjekk er før eller lik innsjekk, og True ellers.
 def sjekk_sjekking(innsjekk, utsjekk=None):
     if utsjekk is None:
         if innsjekk < date.today():
@@ -232,7 +237,8 @@ def forrige_dag(dato):
     else:
         return date(dato.year, dato.month, dato.day - 1)
 
-#ai hjelp
+#AI-HJELP:
+#Jeg fikk hjelp fra Claude til å lage en kalenderfunksjon som viser en måned med ukenummer og fargekoder for dagens dato, valgt dato og innsjekk-dato. Dette gjør det enklere for brukeren å velge datoer visuelt.
 RØD = "\033[91m"
 GULE = "\033[93m"
 NULLSTILL = "\033[0m"
@@ -258,7 +264,8 @@ def kalender(år, måned, valgt_dato=None, innsjekk=None):
             linje += tekst + " "
         print(linje)
 
-#ai hjelp
+#AI-HJELP:
+#Jeg fikk hjelp av Claude til å lage en funksjon som lar brukeren velge en dato ved hjelp av piltaster og Enter.
 def velg_dato(tidligste=None, tekst="Velg en dato:"):
     i_dag = date.today()
     if tidligste is None:

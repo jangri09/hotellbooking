@@ -1,4 +1,3 @@
-# ai
 import json
 import os
 from datetime import date
@@ -22,6 +21,8 @@ def _les(filnavn):
         print(f"{filnavn} er ødelagt. Starter med tom liste.")
         return []
 
+#AI-HJELP:
+#Jeg fikk hjelp fra Claude til å lage funksjoner for å lagre og laste romdata, samt finne ledige rom basert på innsjekk- og utsjekk-datoer. Dette gjør det enklere å håndtere hotellrom i programmet.
 def lagre_rom(rom_liste, filnavn="data/rom.json"):
     _skriv(filnavn, [r.til_dict() for r in rom_liste])
 
@@ -34,7 +35,8 @@ def last_rom(filnavn="data/rom.json"):
             print(f"Hoppet over ugyldig rom i filen: {d}")
     return resultat
 
-#ai hjelp
+#AI-HJELP:
+#Jeg fikk hjelp fra Claude til å lage funksjoner for å lagre og laste bookingdata, samt finne ledige rom basert på innsjekk- og utsjekk-datoer. Dette gjør det enklere å håndtere hotellbookinger i programmet.
 def lagre_bookinger(booking_liste, filnavn="data/booking.json"):
     lagret = {d["booking_id"]: d for d in _les(filnavn)}   # alt som ligger i filen
     for b in booking_liste:
@@ -69,7 +71,8 @@ def ledige_rom(hotell, innsjekk_dato, utsjekk_dato):
             ledige.append(rom)
     return ledige
 
-#ai hjelp return
+#AI-HJELP:
+#Jeg fikk hjelp fra Claude til å forstå hva jeg skulle returnere i funksjonen ledige_rom. Den returnerer en liste over rom som er ledige i den gitte perioden, basert på innsjekk- og utsjekk-datoene.
 def finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, type_rom):
     ledige = ledige_rom(hotell, innsjekk_dato, utsjekk_dato)
     return [

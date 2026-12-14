@@ -14,12 +14,15 @@ class Booking:
     def avbestill(self):
         self.avbestillingsdato = date.today()
         self.avbestilt = True
-    #ai
+    #AI-HJELP:
+    #Jeg fikk hjelp fra Claude til å lage en statisk metode for å generere unike booking-IDer basert på tidsstempel. Dette gjør det enklere å identifisere og spore bookinger i systemet.
     @staticmethod
     def lag_booking_id():
         import time
         return str(int(time.time()))
 
+    #AI-HJELP:
+    #Claude foreslår å legge til en metode for å konvertere bookingobjektet til en ordbok, som kan være nyttig for lagring eller serialisering.
     def til_dict(self):
         return {
             "gjest": self.gjest,

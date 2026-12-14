@@ -38,5 +38,105 @@
         "total_pris": 5300,
         "avbestilt": false,
         "avbestillingsdato": null
+    },
+    {
+        "gjest": "Jacob",
+        "rom": 119,
+        "innsjekk_dato": "2026-12-16",
+        "utsjekk_dato": "2026-12-18",
+        "booking_id": "1797233620",
+        "total_pris": 2100,
+        "avbestilt": false,
+        "avbestillingsdato": null
+    },
+    {
+        "gjest": "Jan",
+        "rom": 120,
+        "innsjekk_dato": "2026-12-14",
+        "utsjekk_dato": "2026-12-15",
+        "booking_id": "1797235208",
+        "total_pris": 1300,
+        "avbestilt": false,
+        "avbestillingsdato": null
+    },
+    {
+        "gjest": "Ja",
+        "rom": 119,
+        "innsjekk_dato": "2026-12-15",
+        "utsjekk_dato": "2026-12-16",
+        "booking_id": "1797235547",
+        "total_pris": 1300,
+        "avbestilt": false,
+        "avbestillingsdato": null
+    },
+    {
+        "gjest": "Ja",
+        "rom": 112,
+        "innsjekk_dato": "2026-12-15",
+        "utsjekk_dato": "2026-12-16",
+        "booking_id": "1797235582",
+        "total_pris": 1000,
+        "avbestilt": false,
+        "avbestillingsdato": null
+    },
+    {
+        "gjest": "Ja",
+        "rom": 102,
+        "innsjekk_dato": "2026-12-15",
+        "utsjekk_dato": "2026-12-16",
+        "booking_id": "1797235585",
+        "total_pris": 800,
+        "avbestilt": false,
+        "avbestillingsdato": null
+    },
+    {
+        "gjest": "Ja",
+        "rom": 103,
+        "innsjekk_dato": "2026-12-15",
+        "utsjekk_dato": "2026-12-16",
+        "booking_id": "1797235606",
+        "total_pris": 800,
+        "avbestilt": false,
+        "avbestillingsdato": null
+    },
+    {
+        "gjest": "Ja",
+        "rom": 104,
+        "innsjekk_dato": "2026-12-15",
+        "utsjekk_dato": "2026-12-16",
+        "booking_id": "1797235607",
+        "total_pris": 800,
+        "avbestilt": false,
+        "avbestillingsdato": null
+    },
+    {
+        "gjest": "Ja",
+        "rom": 105,
+        "innsjekk_dato": "2026-12-15",
+        "utsjekk_dato": "2026-12-16",
+        "booking_id": "1797235608",
+        "total_pris": 800,
+        "avbestilt": false,
+        "avbestillingsdato": null
+    },
+    {
+        "gjest": "Ja",
+        "rom": 106,
+        "innsjekk_dato": "2026-12-15",
+        "utsjekk_dato": "2026-12-16",
+        "booking_id": "1797235609",
+        "total_pris": 800,
+        "avbestilt": false,
+        "avbestillingsdato": null
+    },
+    {
+        "gjest": "Ja",
+        "rom": 107,
+        "innsjekk_dato": "2026-12-15",
+        "utsjekk_dato": "2026-12-16",
+        "booking_id": "1797235611",
+        "total_pris": 800,
+        "avbestilt": false,
+        "avbestillingsdato": null
     }
 ]
