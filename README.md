@@ -63,6 +63,7 @@ hotellbooking/
     ├── test_hotell.py  # Teste hotell-klassen
     ├── test_lagring.py # Teste lagring funksjoner
     └── test_rom.py     # Teste rom-klasse
+```
 
 Hver fil har ett ansvarsområde. Klassene inneholder logikken, `lagring.py` er den eneste som vet om filer, og `meny.py` er den eneste som bruker `input()` og `print()` til brukerkontakt. Det gjør at logikken kan testes uten menyen.
 
@@ -96,4 +97,7 @@ KI (Claude) er brukt som veileder og hjelp under utviklingen. Deler av koden er 
 - `src/hotell.py`: deler av metodene for å legge til rom og bookinger
 
 KI er også brukt til å forklare feilmeldinger og konsepter (for eksempel JSON, scope og unntakshåndtering), og til å lage struktur for denne README-filen. Ideen til programmet, designvalgene og feilretting har jeg gjort selv.
+
+```
+Merknad: Størstedelen av koden ble ved en feil committet direkte til main, selv om jeg hadde opprettet branchen dev1. De siste endringene er gjort på dev1 og merget med pull request.
 ```

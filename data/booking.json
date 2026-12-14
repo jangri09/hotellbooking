@@ -1,11 +1,21 @@
 [
     {
-        "gjest": "Jan",
-        "rom": 111,
+        "gjest": "Jan Olav Grimsrud",
+        "rom": 119,
         "innsjekk_dato": "2026-12-15",
         "utsjekk_dato": "2026-12-17",
-        "booking_id": "1797243715",
-        "total_pris": 1800,
+        "booking_id": "1797286016",
+        "total_pris": 2100,
+        "avbestilt": false,
+        "avbestillingsdato": null
+    },
+    {
+        "gjest": "Jacob",
+        "rom": 101,
+        "innsjekk_dato": "2026-12-18",
+        "utsjekk_dato": "2026-12-20",
+        "booking_id": "1797286053",
+        "total_pris": 1600,
         "avbestilt": false,
         "avbestillingsdato": null
     }
