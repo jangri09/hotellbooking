@@ -5,7 +5,8 @@ from src.meny import meny, opprett_booking, avbestill_booking, vis_bookinger
 h = Hotell("The Grand Budapest Hotel", "Storgata 1", last_rom(), last_bookinger())
 
 #AI-HJELP:
-#Claude foreslår å legge til en sjekk for å fylle standardrom hvis romlisten er tom, og deretter lagre romlisten. Dette sikrer at hotellet alltid har rom tilgjengelig ved oppstart.
+#Claude foreslår å legge til en sjekk for å fylle standardrom hvis romlisten er tom, 
+#og deretter lagre romlisten. Dette sikrer at hotellet alltid har rom tilgjengelig ved oppstart.
 if not h.rom_liste:
     h.fyll_standardrom()
     lagre_rom(h.rom_liste)
