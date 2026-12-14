@@ -47,19 +47,21 @@ Testene dekker logikken i klassene og funksjonene (prisberegning, ledighet, avbe
 
 ```
 hotellbooking/
-├── main.py            # starter programmet
+├── main.py             # starter programmet
 ├── README.md
 ├── data/
-│   ├── rom.json       # lagrede rom
-│   └── booking.json   # lagrede bookinger
+│   ├── rom.json        # lagrede rom
+│   └── booking.json    # lagrede bookinger
 ├── src/
-│   ├── rom.py         # Rom og subklassene EnkeltRom, DobbeltRom og Suite
-│   ├── booking.py     # Booking-klassen
-│   ├── hotell.py      # Hotell-klassen: holder lister over rom og bookinger
-│   ├── lagring.py     # leser og skriver JSON, og finner ledige rom
-│   └── meny.py        # terminalmeny, kalender og input fra brukeren
-└── tests/             # pytest-tester
-```
+│   ├── rom.py          # Rom og subklassene EnkeltRom, DobbeltRom og Suite
+│   ├── booking.py      # Booking-klassen
+│   ├── hotell.py       # Hotell-klassen: holder lister over rom og bookinger
+│   ├── lagring.py      # leser og skriver JSON, og finner ledige rom
+│   └── meny.py         # terminalmeny, kalender og input fra brukeren
+└── tests/              # pytest-tester
+    ├── test_hotell.py  # Teste hotell-klassen
+    ├── test_lagring.py # Teste lagring funksjoner
+    └── test_rom.py     # Teste rom-klasse
 
 Hver fil har ett ansvarsområde. Klassene inneholder logikken, `lagring.py` er den eneste som vet om filer, og `meny.py` er den eneste som bruker `input()` og `print()` til brukerkontakt. Det gjør at logikken kan testes uten menyen.
 
@@ -93,3 +95,4 @@ KI (Claude) er brukt som veileder og hjelp under utviklingen. Deler av koden er 
 - `src/hotell.py`: deler av metodene for å legge til rom og bookinger
 
 KI er også brukt til å forklare feilmeldinger og konsepter (for eksempel JSON, scope og unntakshåndtering), og til å lage struktur for denne README-filen. Ideen til programmet, designvalgene, testing og feilretting har jeg gjort selv.
+```
