@@ -9,6 +9,7 @@ Programmet startes med en meny som styres med piltaster og Enter. Menyen har tre
 - **Opprett booking:** Brukeren skriver inn navn, velger innsjekk- og utsjekk-dato i en kalender (med piltaster) og velger romtype (enkeltrom, dobbeltrom eller suite). Programmet finner det første ledige rommet av den typen i perioden, beregner prisen for oppholdet og lagrer bookingen.
 - **Avbestill booking:** Brukeren skriver inn booking-ID. Bookingen markeres som avbestilt, og rommet blir ledig igjen i perioden.
 - **Vis bookinger:** Brukeren kan vise alle bookinger, bookinger for en bestemt gjest, eller bookinger i en valgt periode.
+- **Avslutt:** Brukeren kan avslutte programet
 
 Hotellet har 20 rom: 10 enkeltrom (101-110), 8 dobbeltrom (111-118) og 2 suiter (119-120). Rommene lages første gang programmet kjøres, og leses fra fil etter det.
 
@@ -94,5 +95,5 @@ KI (Claude) er brukt som veileder og hjelp under utviklingen. Deler av koden er 
 - `src/meny.py`: kalendervisningen med piltaster, listevalget i menyen og deler av validering av input
 - `src/hotell.py`: deler av metodene for å legge til rom og bookinger
 
-KI er også brukt til å forklare feilmeldinger og konsepter (for eksempel JSON, scope og unntakshåndtering), og til å lage struktur for denne README-filen. Ideen til programmet, designvalgene, testing og feilretting har jeg gjort selv.
+KI er også brukt til å forklare feilmeldinger og konsepter (for eksempel JSON, scope og unntakshåndtering), og til å lage struktur for denne README-filen. Ideen til programmet, designvalgene og feilretting har jeg gjort selv.
 ```
