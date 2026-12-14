@@ -87,45 +87,31 @@ def opprett_booking(hotell):
     print(f"Dato til innsjekk: {innsjekk_dato}")
     print(f"Dato til utsjekk: {utsjekk_dato}")
     input("Trykk Enter for å velge type rom.")
-    while True:
-        valg = velg_fra_liste(["EnkeltRom", "DobbeltRom", "Suite"])
-        print("Velg type rom:")
-        if valg == 0:
-            if not finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, "EnkeltRom"):
-                print("Beklager, ingen ledige EnkeltRom i valgt periode.")
-                input("Trykk Enter for å velge en annen type rom.")
-                continue
-            type_rom = "EnkeltRom"
-        elif valg == 1:
-            if not finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, "DobbeltRom"):
-                print("Beklager, ingen ledige Dobbeltrom i valgt periode.")
-                input("Trykk Enter for å velge en annen type rom.")
-                continue
-            type_rom = "DobbeltRom"
-        elif valg == 2:
-            if not finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, "Suite"):
-                print("Beklager, ingen ledige Suiter i valgt periode.")
-                input("Trykk Enter for å velge en annen type rom.")
-                continue
-            type_rom = "Suite"
-        else:
-            print("Avbrutt.")
-            input("Trykk Enter for å gå tilbake til menyen.")
-            return
-        ledige = finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, type_rom)
-        if not ledige:
-            print("Beklager, ingen ledige rom av denne typen i valgt periode.")
-            input("Trykk Enter for å gå tilbake til menyen.")
-            return
-        rom_nummer = ledige[0].nummer 
-        print(f"Rom {rom_nummer} er valgt for booking.")
-        booking_id = Booking.lag_booking_id()
-        ny_booking = Booking(gjest_navn, rom_nummer, innsjekk_dato, utsjekk_dato, booking_id, total_pris=ledige[0].beregn_pris((utsjekk_dato - innsjekk_dato).days))
-        hotell.legg_til_booking(ny_booking)
-        lagre_bookinger(hotell.booking_liste)
-        print(f"Booking opprettet med ID: {booking_id}")
-        print(f"Pris for oppholdet: {ny_booking.total_pris} kr")
+    typer = ["EnkeltRom", "DobbeltRom", "Suite"]
+    ledige_typer = [t for t in typer
+                    if finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, t)]
+
+    if not ledige_typer:
+        print("Beklager, ingen ledige rom i valgt periode.")
         input("Trykk Enter for å gå tilbake til menyen.")
+        return
+
+    valg = velg_fra_liste(ledige_typer)
+    if valg >= len(ledige_typer):
+        print("Avbrutt.")
+        input("Trykk Enter for å gå tilbake til menyen.")
+        return
+    type_rom = ledige_typer[valg]
+    ledige = finn_ledige_rom(hotell, innsjekk_dato, utsjekk_dato, type_rom)
+    rom_nummer = ledige[0].nummer 
+    print(f"Rom {rom_nummer} er valgt for booking.")
+    booking_id = Booking.lag_booking_id()
+    ny_booking = Booking(gjest_navn, rom_nummer, innsjekk_dato, utsjekk_dato, booking_id, total_pris=ledige[0].beregn_pris((utsjekk_dato - innsjekk_dato).days))
+    hotell.legg_til_booking(ny_booking)
+    lagre_bookinger(hotell.booking_liste)
+    print(f"Booking opprettet med ID: {booking_id}")
+    print(f"Pris for oppholdet: {ny_booking.total_pris} kr")
+    input("Trykk Enter for å gå tilbake til menyen.")
 
 #Ai-HJELP:
 #Jeg fikk hjelp fra Claude til å lage en funksjon som sjekker om innsjekk og utsjekk-datoer er gyldige. Den returnerer False hvis innsjekk er i fortiden eller hvis utsjekk er før eller lik innsjekk, og True ellers.
